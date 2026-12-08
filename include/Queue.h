@@ -9,7 +9,7 @@ private:
         T data;
         Node* next;
 
-        Node(T value) : data(value), next(nullptr) {}
+        Node(const T& value) : data(value), next(nullptr) {}
     };
 
     Node* front;
@@ -20,15 +20,13 @@ public:
     Queue() : front(nullptr), rear(nullptr), size(0) {}
 
     ~Queue() {
-        T value;
-        while (dequeue(value)) {
-        }
+        clear();
     }
 
     Queue(const Queue&) = delete;
     Queue& operator=(const Queue&) = delete;
 
-    void enqueue(T value) {
+    void enqueue(const T& value) {
         Node* newNode = new Node(value);
 
         if (rear == nullptr) {
@@ -60,12 +58,32 @@ public:
         return true;
     }
 
+    bool peekFront(T& value) const {
+        if (front == nullptr) {
+            return false;
+        }
+
+        value = front->data;
+        return true;
+    }
+
     bool isEmpty() const {
         return front == nullptr;
     }
 
     int getSize() const {
         return size;
+    }
+
+    void clear() {
+        while (front != nullptr) {
+            Node* temp = front;
+            front = front->next;
+            delete temp;
+        }
+
+        rear = nullptr;
+        size = 0;
     }
 };
 
